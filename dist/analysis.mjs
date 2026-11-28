@@ -2,6 +2,12 @@ import { ITEMS, TRAITS } from './survey-content.mjs';
 
 export const QUESTION_IDS = ITEMS.map((item) => item.id);
 
+export function levelFor(score) {
+  if (score < 2.5) return 'LOW';
+  if (score < 3.5) return 'MIXED';
+  return 'HIGH';
+}
+
 export function analyze(answers) {
   for (const item of ITEMS) {
     const value = answers[item.id];
@@ -16,5 +22,6 @@ export function analyze(answers) {
     return [trait.id, sum / items.length];
   }));
 
-  return { scores };
+  const levels = Object.fromEntries(TRAITS.map((trait) => [trait.id, levelFor(scores[trait.id])]));
+  return { scores, levels };
 }

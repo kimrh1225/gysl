@@ -1,5 +1,5 @@
 import { LIKERT, ITEMS, RECENT_MONTH_PROMPT, TRAITS } from './survey-content.mjs';
-import { RESULT_INTRO, SCORE_NOTE, INTERPRETATION_NOTE, REFLECTIONS, LIMIT_NOTICE } from './feedback-content.mjs';
+import { RESULT_INTRO, SCORE_NOTE, LEVEL_LABELS, FEEDBACK, INTERPRETATION_NOTE, REFLECTIONS, LIMIT_NOTICE } from './feedback-content.mjs';
 import { analyze, QUESTION_IDS } from './analysis.mjs';
 
 const app = document.querySelector('#app');
@@ -76,10 +76,11 @@ function renderPage() {
 }
 
 function renderResults() {
-  const { scores } = analyze(answers);
+  const { scores, levels } = analyze(answers);
   const traits = TRAITS.map((trait) => {
     const score = scores[trait.id];
-    return `<article class="panel trait-card"><div class="trait-heading"><h3>${escapeHtml(trait.name)}</h3><strong>${score.toFixed(1)} / 5.0</strong></div><div class="bar" role="img" aria-label="5점 만점 중 ${score.toFixed(1)}점"><span style="width:${score / 5 * 100}%"></span></div><p class="trait-description">${escapeHtml(trait.description)}</p><p>10개 문항의 응답을 역채점한 뒤 평균낸 점수입니다.</p></article>`;
+    const level = levels[trait.id];
+    return `<article class="panel trait-card"><div class="trait-heading"><h3>${escapeHtml(trait.name)}</h3><strong>${score.toFixed(1)} / 5.0</strong></div><div class="bar" role="img" aria-label="5점 만점 중 ${score.toFixed(1)}점"><span style="width:${score / 5 * 100}%"></span></div><span class="level-badge level-${level.toLowerCase()}">${LEVEL_LABELS[level]}</span><p class="trait-description">${escapeHtml(trait.description)}</p><p class="feedback-text">${escapeHtml(FEEDBACK[trait.id][level])}</p></article>`;
   }).join('');
   app.innerHTML = `<section class="results-wrap"><span class="result-kicker">나의 응답 살펴보기</span><h1>학업 시작 성향 결과</h1><p class="result-intro">${escapeHtml(RESULT_INTRO)}</p><section class="result-section"><h2>세 영역의 평균 점수</h2><p class="section-lead">${escapeHtml(SCORE_NOTE)}</p><div class="trait-grid">${traits}</div></section><section class="result-section"><h2>결과를 읽는 방법</h2><div class="insight-list"><p>${escapeHtml(INTERPRETATION_NOTE)}</p></div></section><section class="result-section"><h2>나에게 묻기</h2><ol class="reflection-list">${REFLECTIONS.map((text) => `<li>${escapeHtml(text)}</li>`).join('')}</ol></section><aside class="limit-notice"><h2>결과를 읽을 때</h2><p>${escapeHtml(LIMIT_NOTICE)}</p></aside><div class="result-actions"><button class="button" id="restart">처음부터 다시 하기</button></div></section>`;
   app.querySelector('#restart').addEventListener('click', () => { for (const key of Object.keys(answers)) delete answers[key]; renderHome(); });
