@@ -23,5 +23,10 @@ export function analyze(answers) {
   }));
 
   const levels = Object.fromEntries(TRAITS.map((trait) => [trait.id, levelFor(scores[trait.id])]));
-  return { scores, levels };
+  const strategyTraits = TRAITS.filter((trait) => levels[trait.id] === 'HIGH').map((trait) => trait.id);
+  const extraKeys = [];
+  if (strategyTraits.length >= 2) extraKeys.push('MULTI_HIGH');
+  if (TRAITS.every((trait) => levels[trait.id] === 'MIXED')) extraKeys.push('ALL_MIXED');
+  extraKeys.push('NO_PRIMARY');
+  return { scores, levels, strategyTraits, extraKeys };
 }
