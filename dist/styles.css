@@ -222,3 +222,73 @@ footer { padding: 30px 24px; text-align: center; color: var(--muted); font-size:
   .score-top { font-size: 14px; }
   .tag { display: table; margin: 8px 0 0; }
 }
+
+/* 30문항 설문을 노트북 화면에서 빠르게 훑어볼 수 있도록 밀도를 조정합니다. */
+.survey-wrap { max-width: 1100px; padding-block: 42px 72px; }
+.survey-head h1 { font-size: 30px; }
+.survey-wrap .panel { padding: 30px; }
+.survey-wrap > .hint { margin-bottom: 20px; font-size: 15px; }
+.progress { margin-bottom: 30px; }
+.question-block { padding-block: 20px; }
+.question-block legend { padding-bottom: 12px; font-size: 18px; }
+.options { gap: 7px; }
+.option { min-height: 48px; gap: 9px; padding: 9px 12px; font-size: 14px; line-height: 1.35; }
+.option.selected { padding: 8px 11px; }
+.option input { width: 17px; height: 17px; }
+
+.results-wrap { max-width: 1140px; padding-block: 42px 72px; }
+.results-wrap h1 { font-size: 36px; }
+.result-intro { margin-bottom: 24px; font-size: 16px; }
+.result-section { margin-top: 32px; }
+.result-section > h2 { font-size: 24px; }
+.trait-card { padding: 24px; font-size: 14px; line-height: 1.55; }
+.trait-card p { margin-top: 12px; }
+.trait-heading { margin-bottom: 14px; }
+.trait-heading h3 { font-size: 19px; }
+.trait-heading strong { font-size: 20px; }
+.level-badge { display: inline-block; margin-top: 14px; padding: 4px 10px; border-radius: 999px; background: #eaf3ff; color: var(--blue); font-size: 13px; font-weight: 700; }
+.level-low { background: #e9eef4; color: #425466; }
+.level-mixed { background: #edf2ff; color: #4458a5; }
+.feedback-text { color: #424245; }
+.limit-notice { margin-top: 32px; }
+
+@media (min-width: 900px) {
+  .options { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .option { justify-content: center; text-align: center; }
+  .survey-wrap .question-block { padding-block: 18px; }
+}
+
+@media (min-width: 1000px) {
+  .trait-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+  .trait-heading { align-items: flex-start; }
+}
+
+@media (min-width: 900px) and (max-height: 850px) {
+  .hero { padding-top: 48px; }
+  .hero h1 { margin-block: 14px; font-size: clamp(44px, 4.2vw, 60px); }
+  .lead { font-size: 18px; }
+  .hero .button { margin-top: 22px; }
+  .hero-meta { margin-top: 18px; }
+  .visual { height: 300px; margin-top: 42px; }
+  .clock { width: 235px; height: 235px; }
+  .clock::before { height: 72px; }
+  .clock::after { height: 55px; }
+  .section-title { padding: 52px 24px 18px; }
+  .features { padding-bottom: 54px; }
+  .feature { padding: 20px 28px; }
+  .feature h3 { margin-top: 14px; }
+}
+
+@media (max-width: 899px) {
+  .survey-wrap, .results-wrap { padding-block: 40px 64px; }
+  .survey-wrap .panel { padding: 24px; }
+  .option { min-height: 46px; }
+  .trait-card { padding: 22px; }
+}
+
+@media (max-width: 420px) {
+  .survey-wrap .panel { padding: 18px; }
+  .option { min-height: 44px; padding: 8px 12px; }
+  .option.selected { padding: 7px 11px; }
+  .question-block legend { font-size: 17px; }
+}
